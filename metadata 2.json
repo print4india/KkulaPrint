@@ -1,0 +1,6 @@
+{
+  "name": "Kkula 2027 Industrial Network",
+  "description": "Industrial social network, B2B marketplace, unified RFQ-based Business Messaging system, CRM and ERP Lite ecosystem for raw materials, machinery, and sustainable packaging.",
+  "requestFramePermissions": ["geolocation", "microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

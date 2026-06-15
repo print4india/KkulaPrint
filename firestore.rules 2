@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users Collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Companies/Businesses
+    match /companies/{companyId} {
+      allow read: if true; 
+      allow write: if true;
+    }
+    
+    match /businesses/{businessId} {
+      allow read: if true; 
+      allow write: if true;
+    }
+    
+    // Deal Rooms
+    match /dealRooms/{roomId} {
+      allow read: if true;
+      allow write: if true;
+      
+      // Messages Subcollection
+      match /messages/{messageId} {
+        allow read: if true;
+        allow write: if true;
+      }
+    }
+    
+    // Jobs & applications
+    match /jobs/{id} {
+      allow read: if true;
+      allow write: if true; 
+    }
+    match /applications/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /saved_jobs/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // General B2B entities
+    match /products/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /services/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /machines/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /rfqs/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /quotes/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /{document=**} {
+      allow read, write: if true; // Fallback allowing everything temporarily
+    }
+  }
+}

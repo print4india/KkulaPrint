@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "job": {
+      "title": "Job Listing",
+      "description": "Professional job opportunities in the industrial sector",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "businessId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "salary": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string" },
+        "skills": { "type": "array" },
+        "benefits": { "type": "array" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "companyName", "businessId"]
+    },
+    "user": {
+      "title": "User",
+      "description": "User profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" }
+      },
+      "required": ["email", "username"]
+    },
+    "resume_profile": {
+      "title": "Resume Profile",
+      "description": "User resume portfolio",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "headline": { "type": "string" },
+        "location": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "website": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["userId", "fullName"]
+    },
+    "application": {
+      "title": "Job Application",
+      "description": "Candidate applications for jobs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "applicantId": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "applicantEmail": { "type": "string" },
+        "status": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "coverLetter": { "type": "string" },
+        "appliedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "applicantId"]
+    },
+    "savedJob": {
+      "title": "Saved Job",
+      "description": "Jobs bookmarked by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId"]
+    },
+    "company": {
+      "title": "Company Profile",
+      "description": "Professional profiles for businesses",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "logo": { "type": "string" },
+        "description": { "type": "string" },
+        "industry": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": { "schema": "job", "description": "Collection of all jobs" },
+    "/users/{userId}": { "schema": "user", "description": "User profile collection" },
+    "/resume_profiles/{resumeId}": { "schema": "resume_profile", "description": "User resume profiles" },
+    "/applications/{applicationId}": { "schema": "application", "description": "Collection of all applications" },
+    "/users/{userId}/saved_jobs/{jobId}": { "schema": "savedJob", "description": "Subcollection for user's saved jobs" },
+    "/companies/{companyId}": { "schema": "company", "description": "Collection of all companies" }
+  }
+}
